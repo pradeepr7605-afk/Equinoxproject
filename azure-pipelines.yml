@@ -1,0 +1,18 @@
+resources:
+ repositories:
+   - repository: TEMPLATE-YAMLCONFIG
+     type: git
+     name: TEMPLATE -YAML CONFIG
+     ref: YAML
+
+variables:
+- name: buildproject
+  value: '**/* sln'
+- name: BuildConfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+      - template: Buildpipeline/dotnetbuild.pipeline@TEMPLATE-YAMLCONFIG
+
