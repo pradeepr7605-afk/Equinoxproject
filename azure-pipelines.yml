@@ -1,0 +1,18 @@
+resources:
+ repositories:
+   - repository: PRADEEP-PIPELINETEMPLATE
+     type: git
+     name: PRADEEP-PIPELINETEMPLATE
+     ref: main
+
+variables:
+- name: buildproject
+  value: '**/* sln'
+- name: BuildConfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+       - template: Buildpipeline/dotnetbuildpipeline@PRADEEP-PIPELINETEMPLATE
+
