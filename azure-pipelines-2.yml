@@ -1,0 +1,17 @@
+resources:
+ repositories:
+   - repository: nicky
+     type: git
+     name: pradeep dotnet yaml
+     ref: main
+
+variables:
+- name: buildproject
+  value: '**/* sln'
+- name: buildconfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+      - template: BuildPipelines/dotnetbuild.yml@pradeep dotnet yaml
