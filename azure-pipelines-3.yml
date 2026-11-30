@@ -14,7 +14,7 @@ variables:
 stages:
   - stage: 
     jobs:
-       - template: BUILDPIPELINE/buildpipeline.yml@YAMLLLLL
+      - template: BUILDPIPELINE/buildpipeline.yml@YAMLLLLL
 
 
    
