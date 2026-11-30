@@ -1,0 +1,17 @@
+resources:
+ repositories:
+  - repository: PRAD
+    type: git
+    name: PRAD
+    ref: main
+
+variables:
+- name: buildproject
+  value: '**/* sln'
+- name: buildconfiguration
+  value: 'release'
+
+stages:
+  - stage:
+    jobs:
+      - template: buildpipeline/dotnetbuild.yml@PRAD
