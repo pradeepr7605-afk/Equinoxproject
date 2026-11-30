@@ -1,9 +1,9 @@
 resources:
-  repositories:
-    - repository: pradeepdotnetyaml
-      type: git
-      name: pradeep dotnet yaml
-      ref: main
+ repositories:
+   - repository: YAMLLLLL
+     type: git
+     name: YAMLLLLL
+     ref: main
 
 variables:
 - name: buildproject
@@ -12,9 +12,9 @@ variables:
   value: 'release'
 
 stages:
-  - stage:
+  - stage: 
     jobs:
-       - template: BuildPipelines/dotnetbuild.yml@pradeep dotnet yaml
+       - template: BUILDPIPELINE/buildpipeline.yml@YAMLLLLL
 
 
-
+   
