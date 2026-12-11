@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ci/cd-pradeep
+  name: nicky
   annotations:
     seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: ci/cd-pradeep
+      app: nicky
   template:
     metadata:
       labels:
-        app: ci/cd-pradeep
+        app: nicky
     spec:
     #  nodeSelector:
     #    "apitype": model
       containers:
-      - name: ci/cd-pradeep
+      - name: nicky
         image: skillitacr20261109.azurecr.io/dev_python-qr:latest
         imagePullPolicy: Always
         securityContext:
@@ -27,7 +27,7 @@ spec:
               - ALL
         readinessProbe:
           tcpSocket:
-            port: 5000
+            port: 80
           initialDelaySeconds: 50
         resources:
           requests:
@@ -37,15 +37,15 @@ spec:
             cpu: 250m
             memory: 512Mi
         ports:
-        - containerPort: 5000
+        - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: ci/cd-pradeep
+  name: nicky
 spec:
-  type: ClusterIP
+  type: loadBalancer
   ports:
-  - port: 5000
+  - port: 80
   selector:
-    app: ci/cd-pradeep
+    app: nicky
