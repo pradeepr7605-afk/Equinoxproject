@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci/cd-pradeep
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ci/cd-pradeep
+  template:
+    metadata:
+      labels:
+        app: ci/cd-pradeep
+    spec:
+    #  nodeSelector:
+    #    "apitype": model
+      containers:
+      - name: ci/cd-pradeep
+        image: skillitacr20261109.azurecr.io/dev_python-qr:latest
+        imagePullPolicy: Always
+        securityContext:
+          capabilities:
+            drop:
+              - NET_RAW
+              - ALL
+        readinessProbe:
+          tcpSocket:
+            port: 5000
+          initialDelaySeconds: 50
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 250m
+            memory: 512Mi
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ci/cd-pradeep
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5000
+  selector:
+    app: ci/cd-pradeep
