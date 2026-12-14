@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nicky
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: "runtime/default"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nicky
+  template:
+    metadata:
+      labels:
+        app: nicky
+    spec:
+      # nodeSelector:
+      #   "apitype": model
+      containers:
+      - name: nicky
+        image: skillitacr.azurecr.io/dev_python:688
+        imagePullPolicy: Always
+        securityContext:
+          capabilities:
+            drop:
+              - NET_RAW
+              - ALL
+        # readinessProbe:
+        #   tcpSocket:
+        #     port: 80
+        #   initialDelaySeconds: 50
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 250m
+            memory: 512Mi
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nicky
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+  selector:
+    app: nicky
